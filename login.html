@@ -1,0 +1,84 @@
+<!-- MODAL DE LOGIN -->
+<div id="login-modal" class="login-modal">
+<div class="login-box">
+<h2>Login</h2>
+<p>Digite seu e-mail para ver as peças:</p>
+<input type="email" id="email-login" placeholder="Seu e-mail" required />
+<button onclick="fazerLogin()">Entrar</button>
+<p id="erro-email" style="color: red; display: none; margin-top: 10px;">Insira um e-mail válido.</p>
+</div>
+</div>
+ 
+<style>
+  .login-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.8);
+    backdrop-filter: blur(2px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+  }
+ 
+  .login-box {
+    background-color: white;
+    padding: 30px;
+    border-radius: 10px;
+    text-align: center;
+    width: 300px;
+    box-shadow: 0 0 15px rgba(0,0,0,0.3);
+  }
+ 
+  .login-box h2 {
+    margin-bottom: 10px;
+  }
+ 
+  .login-box input {
+    width: 100%;
+    padding: 8px;
+    margin-top: 10px;
+    margin-bottom: 15px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+  }
+ 
+  .login-box button {
+    width: 100%;
+    padding: 10px;
+    background-color: #0d6efd;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+  }
+ 
+  .login-box button:hover {
+    background-color: #0b5ed7;
+  }
+</style>
+ 
+<script>
+  function fazerLogin() {
+    const email = document.getElementById("email-login").value.trim();
+    const erroMsg = document.getElementById("erro-email");
+ 
+    if (email !== "" && email.includes("@")) {
+      localStorage.setItem("usuarioLogado", email);
+      document.getElementById("login-modal").style.display = "none";
+    } else {
+      erroMsg.style.display = "block";
+    }
+  }
+ 
+  // Ao carregar a página, verifica se o usuário está logado
+  window.addEventListener("DOMContentLoaded", () => {
+    const emailLogado = localStorage.getItem("usuarioLogado");
+    if (emailLogado && emailLogado.includes("@")) {
+      document.getElementById("login-modal").style.display = "none";
+    }
+  });
+</script>
